@@ -1,0 +1,281 @@
+/* VideoCall.css */
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+:root {
+  --vc-bg: #0a0e14;
+  --vc-panel: #141b24;
+  --vc-panel-2: #1b2430;
+  --vc-border: #263140;
+  --vc-text: #e7ebf0;
+  --vc-muted: #7c8798;
+  --vc-accent: #4f9dde;
+  --vc-accent-dim: #2c5c82;
+  --vc-warn: #e8a33d;
+  --vc-danger: #e5484d;
+}
+
+* { box-sizing: border-box; }
+
+.vc-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vc-bg);
+  font-family: -apple-system, "Segoe UI", Inter, sans-serif;
+  color: var(--vc-text);
+}
+
+.vc-join-card {
+  width: 360px;
+  max-width: 90vw;
+  padding: 40px 32px;
+  background: var(--vc-panel);
+  border: 1px solid var(--vc-border);
+  border-radius: 16px;
+  text-align: left;
+}
+
+.vc-brand-mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--vc-accent), var(--vc-accent-dim));
+}
+
+.vc-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.vc-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vc-muted);
+  margin: 0 0 24px;
+  max-width: 34ch;
+}
+
+.vc-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--vc-border);
+  background: var(--vc-panel-2);
+  color: var(--vc-text);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.vc-input:focus {
+  border-color: var(--vc-accent);
+}
+
+.vc-join-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--vc-accent);
+  color: #051018;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.vc-join-btn:disabled {
+  background: var(--vc-accent-dim);
+  color: var(--vc-muted);
+  cursor: not-allowed;
+}
+
+.vc-join-btn:not(:disabled):hover {
+  background: #6bafe6;
+}
+
+/* --- in-call view --- */
+
+.vc-call-shell {
+  height: 100%;
+  width: 100%;
+  background: var(--vc-bg);
+  position: relative;
+  overflow: hidden;
+  font-family: -apple-system, "Segoe UI", Inter, sans-serif;
+}
+
+/* split screen: local + remote side by side */
+.vc-split {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background: #000;
+  display: flex;
+  gap: 4px;
+}
+
+.vc-pane {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #05070a;
+}
+
+.vc-pane-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vc-mirrored {
+  transform: scaleX(-1);
+}
+
+.vc-pane-off {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vc-muted);
+  font-size: 14px;
+}
+
+.vc-pane-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 13px;
+  color: var(--vc-text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.vc-waiting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--vc-muted);
+  font-size: 14px;
+}
+
+.vc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vc-accent);
+  animation: vc-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes vc-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.vc-room-tag {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(20, 27, 36, 0.75);
+  backdrop-filter: blur(6px);
+  color: var(--vc-muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+}
+
+.vc-banner {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.vc-banner-warn {
+  background: rgba(232, 163, 61, 0.15);
+  border: 1px solid var(--vc-warn);
+  color: var(--vc-warn);
+}
+
+.vc-banner-info {
+  background: rgba(124, 135, 152, 0.15);
+  border: 1px solid var(--vc-border);
+  color: var(--vc-muted);
+}
+
+.vc-dock {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(20, 27, 36, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--vc-border);
+  border-radius: 999px;
+}
+
+.vc-dock-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--vc-panel-2);
+  color: var(--vc-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.vc-dock-btn:hover {
+  background: #24303e;
+}
+
+.vc-dock-btn:active {
+  transform: scale(0.94);
+}
+
+.vc-dock-btn-off {
+  background: var(--vc-warn);
+  color: #1a1200;
+}
+
+.vc-dock-btn-hangup {
+  background: var(--vc-danger);
+  color: white;
+}
+
+.vc-dock-btn-hangup:hover {
+  background: #f0666a;
+}
+
+/* stack panes vertically on narrower windows/tablets */
+@media (max-width: 900px) {
+  .vc-split {
+    flex-direction: column;
+  }
+}
